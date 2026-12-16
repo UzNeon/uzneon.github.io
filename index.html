@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>uzneon narxlari</title>
+<meta name="claude:search" content="Do‘kon uchun mahsulot katalogi va narxlar ro‘yxati. Xaridor mahsulot qidiradi, tanlaydi va sotuvchiga qo‘ng‘iroq qiladi yoki Telegramda yozadi. Onlayn prays-list.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#14231c;--mute:#5b6b63;--line:#d5ded9;--acc:#0b6b4a;--on:#fff;--tag:#ffd84d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a15;--card:#19271f;--ink:#e8f1ec;--mute:#9db0a6;--line:#2d4036;--acc:#4ccb97;--on:#06231a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a15;--card:#19271f;--ink:#e8f1ec;--mute:#9db0a6;--line:#2d4036;--acc:#4ccb97;--on:#06231a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 180px}
+h1{margin:0;font-size:1.8rem}p{margin:4px 0;color:var(--mute)}
+input{width:100%;margin:8px 0;padding:12px 14px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+li>div{flex:1;min-width:140px}li img{width:72px;height:72px;object-fit:cover;border-radius:8px}[hidden]{display:none!important}#add{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:16px}li input{margin:4px 0 0;padding:6px 8px}li small{display:block;color:var(--mute)}
+.price{background:var(--tag);color:#1d1a05;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap}
+button,.btn{font:inherit;font-weight:600;border:1px solid var(--acc);border-radius:10px;padding:8px 14px;background:transparent;color:var(--acc);cursor:pointer;text-decoration:none;text-align:center}
+button[aria-pressed="true"],.btn{background:var(--acc);color:var(--on)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+footer>div{max-width:608px;margin:auto}
+.row{display:flex;gap:8px;margin-top:6px}.row .btn{flex:1}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:14px}
+#list li{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+#list li:not(:has(img)){grid-column:1/-1}
+#list li>div{flex:none;min-width:0;overflow-wrap:anywhere}#list img{width:100%;height:auto;aspect-ratio:3/4}
+#list .price{align-self:flex-start}#list button{margin-top:auto}#list button~button{margin-top:0}#list input{width:100%}
+h1{font-size:1.1rem;color:var(--acc)}h2{margin:6px 0 0;font-size:1.5rem}
+#list{grid-template-columns:repeat(2,minmax(0,1fr))}#list li{background:none;border:0;padding:0}#list li img{border-radius:14px;background:var(--card)}#list .price{background:none;color:var(--ink);padding:0;font-size:1.25rem}#add{margin-top:28px}
+.search{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bg);padding:6px 0;margin-bottom:10px}.search input{border-radius:999px}.search span{position:absolute;left:12px;top:50%;transform:translateY(-50%)}.search input{margin:0;padding-left:40px}
+.top{display:flex;justify-content:space-between;align-items:center}
+#menu{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:20;background:var(--tag);color:#1d1a05;font-weight:700;padding:12px;border-radius:10px;text-align:center}
+#add{margin-top:20px}#add input{margin:6px 0}#end{text-align:center;margin-top:36px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Neon yozuv qidirish" aria-label="Neon yozuv qidirish"></div>
+<div class="top"><h1 id="name"></h1><button id="burger" aria-label="Menyu" aria-expanded="false">☰</button></div>
+<div id="menu" hidden><button id="lang">Русский</button><button id="dark">Tungi fon</button></div>
+<div id="toast" role="alert" hidden></div>
+<h2>Tavsiya etamiz</h2>
+
+
+<ul id="list"></ul>
+<section id="add" hidden><b data-t="new"></b>
+<input id="photo" type="file" accept="image/*" aria-label="Rasm">
+<input id="nm" aria-label="Nomi"><input id="pr" type="number" inputmode="numeric" min="0" aria-label="Narxi">
+<button id="save" data-t="save"></button><p id="msg" aria-live="polite"></p></section>
+<div id="end"><p data-t="city"></p><button id="login" data-t="login"></button>
+<div id="auth" hidden><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Parol / Пароль" autocomplete="current-password"><button id="go">OK</button></div></div>
+</main>
+<footer><div>
+<div id="sum" aria-live="polite"></div>
+<div class="row"><a class="btn" id="tel">📞 Qo‘ng‘iroq qilish</a><a class="btn" id="tg" target="_blank" rel="noopener">Telegramda yozish</a></div>
+</div></footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// Firebase bergan sozlamani shu yerga qo'ying
+const CONFIG = { apiKey: "AIzaSyBf88247Ei2zYieziF4zaHhYlkDnv6_oOo", authDomain: "uzneon-b0faa.firebaseapp.com", projectId: "uzneon-b0faa", appId: "1:271185575353:web:c5de2264b222a149794a68" };
+const SHOP = "uzneon", PHONE = "+998907670533", TELEGRAM = "AH_0533";
+const $ = id => document.getElementById(id);
+const fmt = n => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + (lang === "ru" ? " сум" : " so‘m");
+const T = {
+ uz: {top:"Tavsiya etamiz", search:"Neon yozuv qidirish", new:"Yangi mahsulot qo‘shish", name:"Mahsulot nomi", price:"Narxi (so‘m)", save:"Saqlash", city:"📍 Bizning do‘kon Andijonda", login:"Kirish (sotuvchilar uchun)", pick:"Tanlash", picked:"Tanlandi", call:"📞 Qo‘ng‘iroq qilish", tg:"Telegramda yozish", warn:"Mahsulotni tanlang va aloqaga chiqing", empty:"Mahsulot topilmadi.", hello:"Assalomu alaykum!", need:"Menga kerak:", sum:"Tanlandi", total:"jami", del:"O‘chirish", sure:"Rostdan o‘chirilsinmi?", saved:"Saqlandi.", wait:"Saqlanmoqda…", fill:"Rasm, nom va narxni kiriting.", fail:"Bajarilmadi, qayta urinib ko‘ring.", dark:"Tungi fon", other:"Русский"},
+ ru: {top:"Рекомендуем", search:"Поиск неоновых вывесок", new:"Добавить товар", name:"Название товара", price:"Цена (сум)", save:"Сохранить", city:"📍 Наш магазин в Андижане", login:"Вход (для продавцов)", pick:"Выбрать", picked:"Выбрано", call:"📞 Позвонить", tg:"Написать в Telegram", warn:"Выберите товар и свяжитесь с нами", empty:"Товар не найден.", hello:"Здравствуйте!", need:"Мне нужно:", sum:"Выбрано", total:"всего", del:"Удалить", sure:"Точно удалить?", saved:"Сохранено.", wait:"Сохраняю…", fill:"Добавьте фото, название и цену.", fail:"Не получилось, попробуйте ещё раз.", dark:"Тёмный фон", other:"O‘zbekcha"}
+};
+let lang = "uz", db = null, admin = false, timer;
+const keep = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+try { lang = localStorage.getItem("lang") === "ru" ? "ru" : "uz"; const th = localStorage.getItem("theme"); if (th) document.documentElement.dataset.theme = th; } catch {}
+const picked = new Set();
+let items = [];
+function el(tag, text){ const e = document.createElement(tag); if (text) e.textContent = text; return e; }
+function update(){
+  const t = T[lang], sel = items.filter(x => picked.has(x.id));
+  $("sum").textContent = sel.length ? `${t.sum}: ${sel.length}, ${t.total} ${fmt(sel.reduce((s, x) => s + x.price, 0))}` : t.warn;
+  const msg = sel.length ? `${t.hello} ${t.need}\n` + sel.map(x => `${x.name} - ${fmt(x.price)}`).join("\n") : t.hello;
+  $("tg").href = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(msg)}`;
+}
+function render(){
+  const t = T[lang], q = $("q").value.toLowerCase(), list = $("list");
+  list.textContent = "";
+  items.filter(x => x.name.toLowerCase().includes(q)).forEach(x => {
+    const li = el("li"), img = el("img"), price = el("span", fmt(x.price)), b = el("button");
+    img.src = x.img; img.alt = x.name; price.className = "price";
+    const paint = () => { b.textContent = picked.has(x.id) ? t.picked : t.pick; b.setAttribute("aria-pressed", picked.has(x.id)); };
+    b.onclick = () => { picked.has(x.id) ? picked.delete(x.id) : picked.add(x.id); paint(); update(); };
+    paint();
+    li.append(img, price, el("div", x.name), b);
+    if (admin) {
+      const del = el("button", t.del); let armed = false;
+      del.onclick = async () => {
+        if (!armed) { armed = true; del.textContent = t.sure; return; }
+        try { await db.collection("items").doc(x.id).delete(); } catch { $("msg").textContent = t.fail; }
+      };
+      li.append(del);
+    }
+    list.append(li);
+  });
+  if (!list.children.length) list.append(el("li", t.empty));
+}
+function apply(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t[e.dataset.t]);
+  document.querySelector("h2").textContent = t.top;
+  $("q").placeholder = t.search; $("nm").placeholder = t.name; $("pr").placeholder = t.price;
+  $("tel").textContent = t.call; $("tg").textContent = t.tg; $("dark").textContent = t.dark; $("lang").textContent = t.other;
+  render(); update();
+}
+$("name").textContent = SHOP; $("tel").href = "tel:" + PHONE; $("q").oninput = render;
+$("burger").onclick = () => { $("menu").hidden = !$("menu").hidden; $("burger").setAttribute("aria-expanded", !$("menu").hidden); };
+$("lang").onclick = () => { lang = lang === "uz" ? "ru" : "uz"; keep("lang", lang); apply(); };
+$("dark").onclick = () => {
+  const root = document.documentElement;
+  const now = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  root.dataset.theme = now === "dark" ? "light" : "dark"; keep("theme", root.dataset.theme);
+};
+$("login").onclick = () => {
+  if (admin) { $("add").hidden = false; $("add").scrollIntoView({behavior: "smooth"}); return; }
+  $("auth").hidden = false;
+  $("toast").textContent = T[lang].warn; $("toast").hidden = false;
+  clearTimeout(timer); timer = setTimeout(() => $("toast").hidden = true, 3500);
+};
+$("save").onclick = async () => {
+  const t = T[lang], f = $("photo").files[0], name = $("nm").value.trim(), price = Number($("pr").value);
+  if (!f || !name || !(price > 0)) { $("msg").textContent = t.fill; return; }
+  $("save").disabled = true; $("msg").textContent = t.wait;
+  try {
+    const bmp = await createImageBitmap(f), k = Math.min(1, 900 / Math.max(bmp.width, bmp.height)), c = el("canvas");
+    c.width = bmp.width * k; c.height = bmp.height * k; c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    await db.collection("items").add({name, price, img: c.toDataURL("image/jpeg", .7), t: Date.now()});
+    $("photo").value = $("nm").value = $("pr").value = ""; $("msg").textContent = t.saved;
+  } catch { $("msg").textContent = t.fail; }
+  $("save").disabled = false;
+};
+apply();
+if (CONFIG.apiKey) {
+  firebase.initializeApp(CONFIG);
+  db = firebase.firestore();
+  db.collection("items").orderBy("t", "desc").onSnapshot(q => { items = q.docs.map(d => ({id: d.id, ...d.data()})); render(); update(); }, () => { $("msg").textContent = T[lang].fail; });
+  firebase.auth().onAuthStateChanged(u => { admin = !!u; $("add").hidden = !admin; if (admin) $("auth").hidden = true; render(); });
+  $("go").onclick = async () => {
+    try { await firebase.auth().signInWithEmailAndPassword($("em").value.trim(), $("pw").value); }
+    catch { $("toast").textContent = T[lang].fail; $("toast").hidden = false; setTimeout(() => $("toast").hidden = true, 3500); }
+  };
+}
+</script>
+</body>
+</html>
